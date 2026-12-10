@@ -3,5 +3,6 @@
   "web_url": "https://cosmochrony.org/science/spectral/program/relaxation/",
   "main_tex": "tex/SpectralRelaxation.tex",
   "zenodo_id": 19056975,
-  "doi": "10.5281/zenodo.19056975"
+  "doi": "10.5281/zenodo.19056975",
+  "notes": "Version 2.2 rewrites the remark on the S^3 spectral measure: the Kesten-McKay measure is the spectral measure of the (p+1)-regular tree, the local limit of the LPS graphs, which are not an approximation of S^3."
 }

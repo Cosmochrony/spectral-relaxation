@@ -19,11 +19,11 @@
 \contentsline {section}{\numberline {4}Spectral Behaviour of LPS Graphs}{9}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Algebraic connectivity along the cascade trajectory}{9}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Kesten--McKay spectral density}{9}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Monotonicity and linear growth of the spectral counting function}{9}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Stabilisation ranks and mass formula}{10}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.3}Monotonicity and linear growth of the spectral counting function}{10}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Stabilisation ranks and mass formula}{11}{subsection.4.4}%
 \contentsline {section}{\numberline {5}Stratigraphic Amplification: Numerical Evaluation}{11}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Numerical values of $c_i(p)$}{11}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Ordering of the predicted hierarchy}{12}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.2}Ordering of the predicted hierarchy}{11}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Magnitude of the predicted hierarchy}{12}{subsection.5.3}%
 \contentsline {subsection}{\numberline {5.4}Interpretation}{12}{subsection.5.4}%
 \contentsline {section}{\numberline {6}Discussion}{12}{section.6}%
