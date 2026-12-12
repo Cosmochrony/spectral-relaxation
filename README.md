@@ -1,226 +1,61 @@
-This repository contains the source of the **Spectral Relaxation** Cosmochrony paper  
-*Asymptotic Saturation of Projective Resolution: Expander Relaxation Graphs*.
+# Spectral Relaxation
 
-This work extends the **spectral admissibility programme** by deriving a
-dynamical law for the **projective resolution** governing the accessibility
-of spectral modes along the relaxation cascade.
+*Asymptotic Saturation of Projective Resolution: Spectral Growth along the Projective Cascade*.
 
-While **Spectral Stratigraphy** identifies discrete spectral levels
-capable of stabilisation, the present work investigates **how the projective
-cut-off evolves along the cascade** and how this evolution controls
-the emergence of particle mass hierarchies.
+This paper studies a conditional relaxation model on finite-valence LPS graphs, keeping spectral
+statements separate from their proposed projective and physical interpretation.
 
-The analysis shows that, for expander relaxation graphs, the admissibility
-threshold is governed by the **spectral connectivity of the relational graph**.
+## Spectral setting
 
-# Core Result
+At fixed prime $p$, the LPS graphs are $(p+1)$-regular. Their growing-girth limit is the infinite
+$(p+1)$-regular tree, whose normalized-Laplacian measure is the Kesten–McKay law.
+They do not approximate the $S^3$ Laplacian. Its support is
 
-The projective resolution at cascade rank \(n\)
+$\lambda_\pm=1\pm2\sqrt p/(p+1)$,
 
-$\Lambda_{\mathrm{proj}}(n)$
+and its probability density is
 
-is determined by the global projective flux bound $c_{\mathrm{BI}}(n)$.
+$\rho(\lambda)=\sqrt{4p-(p+1)^2(1-\lambda)^2}/[2\pi(1-(1-\lambda)^2)]$
 
-Under the **projective coherence closure**
+inside the support, and zero outside. The density integrates to one and has half its probability
+below $\lambda=1$. The numerical library `code/spectral_relaxation_lib.py` implements this normalization.
+At fixed $p$, the graph counting function has the corresponding asymptotic CDF after normalization
+by the vertex count. Identifying that count with a cascade rank is a separate model input.
 
-$c_{\mathrm{BI}}(n) \asymp h(G(n))$
+## Interpretation and limitations
 
-where $h(G)$ is the Cheeger constant of the relaxation graph, the
-projective resolution satisfies
+The projective coherence closure and its use of graph connectivity are explicit model assumptions.
+Saturation and mass readings require the additional identifications stated in the paper; this is
+not a derivation of the observed particle masses. The fixed-valence model does not reproduce the
+observed inter-generation hierarchy. Increasing the valence is a proposed direction, not a closed
+physical mechanism.
 
-$\Lambda_{\mathrm{proj}}(n) \asymp h(G(n))^2$.
+The spectral measure and support must not be confused with a thermodynamic or energy distribution.
 
-Using the Cheeger inequality
+## Sources and compilation
 
-$\frac{\lambda_2(n)}{2} \le h(G(n)) \le \sqrt{2\lambda_2(n)}$
+- `tex/`: manuscript and bibliographies.
+- `code/`: numerical library, figure scripts and declared dependencies.
+- `compile.sh`: LaTeX and bibliography build.
+- `out/`: generated output, not versioned.
 
-this yields the spectral enclosure
-
-$\lambda_2(n)^2 \lesssim \Lambda_{\mathrm{proj}}(n) \lesssim \lambda_2(n)$.
-
-For expander families satisfying spectral–isoperimetric saturation,
-
-$h(G(n))^2 \asymp \lambda_2(n)$,
-
-the projective resolution follows the **linear spectral law**
-
-$\Lambda_{\mathrm{proj}}(n) \asymp \lambda_2(n)$.
-
-Thus the maximal projectable eigenvalue is controlled by the
-**algebraic connectivity of the relaxation graph**.
-
-# Relaxation Graph Model
-
-To obtain an explicit realisation of the relaxation cascade, the paper
-introduces a family of **expander relaxation graphs**.
-
-The analysis focuses on the **Lubotzky–Phillips–Sarnak (LPS) Ramanujan graphs**
-
-$X_{p,q} = \mathrm{Cayley}\!\left( PSL(2,\mathbb{F}_q), S_p \right)$
-
-which satisfy:
-
-- vertex transitivity
-- bounded degree
-- explicit spectral gap
-- constructive infinite families
-
-These graphs provide an analytically controlled model for the
-evolution of relational connectivity along the cascade.
-
-# Asymptotic Saturation
-
-For fixed prime $p$, the algebraic connectivity of LPS graphs satisfies
-
-$\lambda_2(n) \to \lambda_2^*(p)$
-
-as the graph size increases.
-
-Consequently
-
-$\Lambda_{\mathrm{proj}}(n) \to \Lambda_0(p)$
-
-and the admissibility threshold becomes **asymptotically static**.
-
-In this regime, stabilisation of spectral modes is governed not by the
-motion of the admissibility cut-off but by the **growth of the cumulative
-spectral count**.
-
-# Spectral Counting Dynamics
-
-For large graphs the Laplacian spectrum follows the
-**Kesten–McKay distribution**
-
-$\rho_{KM}(\lambda)$.
-
-The cumulative spectral count satisfies
-
-$N(\lambda;n) \sim F_{KM}(\lambda)\, n$
-
-where $F_{KM}$ is the cumulative Kesten–McKay distribution.
-
-Stabilisation occurs when the number of projectable modes reaches the
-dimension of the corresponding representation block:
-
-$N(\lambda_i;n) \sim k\,\dim\rho_i$.
-
-This yields the mass relation
-
-$M_i \propto \frac{F_{KM}(\lambda_i)}{\dim\rho_i}$.
-
-# Limitation of the Single-Level Mechanism
-
-Numerical evaluation shows that the LPS–KM mechanism produces
-
-- well-defined stratigraphic levels
-- mass ratios of order unity
-
-but fails to reproduce the observed **inter-generation hierarchy**.
-
-Two limitations are identified:
-
-- inversion of the admissibility ordering
-- insufficient amplification of mass ratios.
-
-These limitations arise from the **asymptotic constancy of the projective
-resolution** in the fixed-$p$ model.
-
-# Conceptual Structure
-
-Spectral Relaxation connects several components of the Cosmochrony framework:
-
-1. Projective admissibility from bounded relational flux
-2. Global coherence constraints of the relational substrate
-3. Spectral geometry of expander graphs
-4. Kesten–McKay spectral statistics
-5. Representation-theoretic stratification from Spectral Stratigraphy
-
-The resulting framework establishes the **dynamical control of projective
-resolution by spectral connectivity**.
-
-# Separation of Physical Mechanisms
-
-The combined analysis of Stratigraphy and Relaxation reveals a
-clear separation of roles:
-
-**Group topology**
-
-→ determines the number of spectral levels  
-→ fixes the number of particle generations
-
-**Spectral connectivity**
-
-→ determines the admissibility resolution  
-→ governs accessibility of spectral sectors
-
-**Cascade saturation**
-
-→ determines the stabilisation rank  
-→ generates mass relations.
-
-# Open Direction
-
-The analysis identifies a structural limitation of fixed-valence
-relaxation graphs.
-
-If the graph degree grows along the cascade,
-
-$p(n) \to \infty$,
-
-the Kesten–McKay support shrinks toward $\lambda=1$,
-causing ADE spectral levels to leave the support in a
-rank-dependent order.
-
-This mechanism restores the admissibility ordering and provides a
-natural candidate for generating realistic mass hierarchies.
-
-This regime will be investigated in the next paper of the
-**spectral admissibility programme**.
-
-# Status
-
-This framework is:
-
-- spectral-geometric
-- analytically tractable
-- numerically testable
-- compatible with spectral admissibility, spectral capacity,
-  and spectral stratigraphy.
-
-It does not assume:
-
-- particle fields
-- quantum statistics
-- specific microscopic dynamics beyond bounded relational flux.
-
-# Repository Structure
-```
-paper/
-├── pdf/ # Compiled Spectral Relaxation PDF
-├── tex/ # LaTeX sources
-└── README.md
+```bash
+bash compile.sh
 ```
 
-# Citation
+The figure generator's external import path remains a recorded reproducibility debt; compilation
+against existing figures is not a fresh-clone figure-regeneration check.
+The printed density correction leaves the existing numerical library and tables unchanged.
 
-If you reference this work, please cite:
+## Links and citation
 
-> J. Beau, *Asymptotic Saturation of Projective Resolution: Expander Relaxation Graphs*, Zenodo, 2026.
+- [Zenodo concept DOI](https://doi.org/10.5281/zenodo.19056975)
+- [Programme website](https://cosmochrony.org/science/spectral/program/relaxation/)
 
-# Acknowledgements
+J. Beau, *Asymptotic Saturation of Projective Resolution: Spectral Growth along the Projective Cascade*,
+Zenodo, 2026.
 
-Portions of the derivations, numerical verification, and editorial
-refinement benefited from iterative interactions with large language
-models used as analytical assistants.  
-All theoretical results and interpretations remain the sole responsibility
-of the author.
+## Acknowledgements
 
-# Contributions
-
-This repository is intended as a research reference.
-
-Critical feedback, independent spectral analyses, and alternative
-expander constructions are welcome.
-
-Please open an issue to discuss conceptual points,
-technical details, or possible extensions.
+Portions of the development benefited from iterative interactions with large language models used as
+analytical assistants. The theoretical results and interpretations remain the author's responsibility.

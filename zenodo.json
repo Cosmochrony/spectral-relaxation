@@ -4,5 +4,5 @@
   "main_tex": "tex/SpectralRelaxation.tex",
   "zenodo_id": 19056975,
   "doi": "10.5281/zenodo.19056975",
-  "notes": "Version 2.2 rewrites the remark on the S^3 spectral measure: the Kesten-McKay measure is the spectral measure of the (p+1)-regular tree, the local limit of the LPS graphs, which are not an approximation of S^3."
+  "notes": "Version 2.3 corrects the printed Kesten-McKay density normalization and the signs naming its support endpoints. The numerical library already uses the normalized density; its code and the numerical tables are unchanged. The README is aligned with the current scoped spectral result. Figure-import reproducibility and the monotonicity-proof gap remain outside this correction."
 }
